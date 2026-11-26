@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradientGen | Gerador de degradês CSS</title>
+  <meta name="description" content="Crie degradês lineares, radiais e cônicos com várias cores, arraste as paradas, veja a prévia e copie o CSS pronto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="fundo-vivo" id="fundo-vivo" aria-hidden="true"></div>
+  <main class="app">
+    <section class="previa-wrap">
+      <div class="previa" id="previa" role="img" aria-label="Prévia do degradê">
+        <div class="previa__ui">
+          <h1 class="marca">GradientGen</h1>
+          <div class="formas" role="group" aria-label="Formato da prévia">
+            <button data-forma="ret" aria-pressed="true">▭</button>
+            <button data-forma="botao" aria-pressed="false">Botão</button>
+            <button data-forma="texto" aria-pressed="false">Texto</button>
+            <button data-forma="cel" aria-pressed="false">📱</button>
+          </div>
+        </div>
+        <div class="previa__forma" id="forma"></div>
+      </div>
+    </section>
+
+    <section class="painel">
+      <div class="tipos" role="tablist" aria-label="Tipo de degradê">
+        <button role="tab" data-tipo="linear" aria-selected="true">Linear</button>
+        <button role="tab" data-tipo="radial" aria-selected="false">Radial</button>
+        <button role="tab" data-tipo="conic" aria-selected="false">Cônico</button>
+      </div>
+
+      <div class="regua-wrap">
+        <div class="regua" id="regua" title="Clique para adicionar uma cor"></div>
+        <div class="paradas" id="paradas"></div>
+      </div>
+
+      <div class="parada-edit" id="parada-edit">
+        <label class="cor-campo"><input type="color" id="p-cor" aria-label="Cor da parada"><input id="p-hex" maxlength="9" aria-label="Código da cor" spellcheck="false"></label>
+        <label>Posição <input type="number" id="p-pos" min="0" max="100" aria-label="Posição em porcentagem">%</label>
+        <label>Opacidade <input type="range" id="p-alfa" min="0" max="100" aria-label="Opacidade"></label>
+        <button class="icone" id="p-tirar" aria-label="Remover cor">🗑</button>
+      </div>
+
+      <div class="ctrl" id="ctrl-linear">
+        <label>Ângulo <span id="ang-v">90°</span></label>
+        <div class="angulo">
+          <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Ângulo" aria-valuemin="0" aria-valuemax="360"><i id="dial-mao"></i></div>
+          <input type="range" id="ang" min="0" max="360" value="90" aria-label="Ângulo em graus">
+          <div class="atalhos-ang" id="atalhos-ang"></div>
+        </div>
+      </div>
+      <div class="ctrl" id="ctrl-radial" hidden>
+        <label>Forma <select id="rad-forma"><option value="circle">Círculo</option><option value="ellipse">Elipse</option></select></label>
+        <label>Centro X <input type="range" id="cx" min="0" max="100" value="50"></label>
+        <label>Centro Y <input type="range" id="cy" min="0" max="100" value="50"></label>
+      </div>
+
+      <div class="acoes">
+        <button class="btn ghost" id="aleatorio">🎲 Aleatório</button>
+        <button class="btn ghost" id="inverter">⇄ Inverter</button>
+        <button class="btn ghost" id="salvar">♡ Salvar</button>
+        <button class="btn ghost" id="png">⬇ PNG</button>
+      </div>
+
+      <div class="codigo">
+        <div class="codigo__topo"><span>CSS</span><label class="chk"><input type="checkbox" id="fallback" checked> cor sólida de reserva</label></div>
+        <pre id="css"></pre>
+        <button class="btn" id="copiar">Copiar CSS</button>
+      </div>
+    </section>
+
+    <section class="galeria">
+      <h2>Prontos para usar</h2>
+      <ul class="grade" id="prontos"></ul>
+      <h2 id="t-salvos" hidden>Meus degradês</h2>
+      <ul class="grade" id="salvos"></ul>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
